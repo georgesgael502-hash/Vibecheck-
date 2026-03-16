@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VibeCheck — Personality Quizzes, Fun Generators & Viral Tools</title>
+  <meta name="description" content="Free fun generators and personality quizzes: What energy are you? Excuse generator, rizz rating, red flag checker, villain arc name, main character quiz and more. Share your results!"/>
+  <meta name="keywords" content="vibe check quiz, personality quiz, excuse generator, red flag checker, rizz calculator, main character energy, what type of person are you, fun quiz, viral quiz, generator"/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="canonical" href="https://vibecheck.lol/"/>
+  <meta property="og:title" content="VibeCheck — What's Your Vibe?"/>
+  <meta property="og:description" content="Free personality quizzes and fun generators. Screenshot your results and send to your friends."/>
+  <meta property="og:type" content="website"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"VibeCheck","url":"https://vibecheck.lol","description":"Viral quizzes and fun generators"}</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Bebas+Neue&family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#080808;--surface:#0f0f0f;--card:#141414;--border:#222;
+      --n1:#ff006e;--n2:#fb5607;--n3:#ffbe0b;--n4:#8338ec;--n5:#3a86ff;--n6:#06d6a0;
+      --white:#f8f8f8;--muted:#555;
+      --fd:'Bebas Neue',sans-serif;--fb:'Outfit',sans-serif;
+    }
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--white);font-family:var(--fb);overflow-x:hidden;cursor:none}
+
+    /* CUSTOM CURSOR */
+    .cursor{position:fixed;width:12px;height:12px;border-radius:50%;background:var(--n1);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:background .2s;mix-blend-mode:screen}
+    .cursor-ring{position:fixed;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--n1);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .1s ease,background .2s;mix-blend-mode:screen}
+
+    /* SCANLINES */
+    body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.08) 2px,rgba(0,0,0,.08) 4px);pointer-events:none;z-index:9990}
+
+    /* NAV */
+    nav{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:1.2rem 2.5rem;
+      border-bottom:1px solid var(--border);
+      background:rgba(8,8,8,.95);
+      backdrop-filter:blur(20px);
+      position:sticky;top:0;z-index:100;
+    }
+    .logo{
+      font-family:var(--fd);font-size:2rem;letter-spacing:.1em;
+      background:linear-gradient(90deg,var(--n1),var(--n3),var(--n5));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+    .nav-live{
+      display:flex;align-items:center;gap:.5rem;
+      font-family:var(--fb);font-size:.72rem;font-weight:600;
+      color:var(--n6);letter-spacing:.08em;text-transform:uppercase;
+    }
+    .live-dot{width:7px;height:7px;border-radius:50%;background:var(--n6);animation:pulse 1.5s infinite}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.7)}}
+
+    /* HERO */
+    .hero{
+      padding:4rem 2.5rem 3rem;
+      max-width:1100px;margin:0 auto;
+      text-align:center;
+      position:relative;
+    }
+    .hero-glow{
+      position:absolute;top:0;left:50%;transform:translateX(-50%);
+      width:600px;height:300px;
+      background:radial-gradient(ellipse,rgba(131,56,236,.2) 0%,transparent 70%);
+      pointer-events:none;
+    }
+    .hero-eyebrow{
+      display:inline-flex;align-items:center;gap:.6rem;
+      font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+      color:var(--n4);margin-bottom:1.5rem;
+    }
+    .hero-eyebrow span{padding:.2rem .7rem;border:1px solid var(--n4);border-radius:100px}
+    h1{
+      font-family:var(--fd);
+      font-size:clamp(4.5rem,12vw,10rem);
+      line-height:.9;letter-spacing:.04em;
+      margin-bottom:1.5rem;
+    }
+    .h1-line1{display:block;color:var(--white)}
+    .h1-line2{
+      display:block;
+      background:linear-gradient(90deg,var(--n1) 0%,var(--n2) 30%,var(--n3) 60%,var(--n4) 100%);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+      animation:hueShift 4s linear infinite;
+    }
+    @keyframes hueShift{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
+    .hero-sub{font-size:1.05rem;color:var(--muted);max-width:500px;margin:0 auto 2.5rem;line-height:1.65}
+    .hero-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:3rem}
+    .pill{
+      font-size:.7rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+      padding:.3rem .8rem;border-radius:100px;border:1px solid;
+    }
+    .pill-1{color:var(--n1);border-color:var(--n1)}.pill-2{color:var(--n3);border-color:var(--n3)}
+    .pill-3{color:var(--n5);border-color:var(--n5)}.pill-4{color:var(--n6);border-color:var(--n6)}
+    .pill-5{color:var(--n4);border-color:var(--n4)}.pill-6{color:var(--n2);border-color:var(--n2)}
+
+    /* COUNTER STRIP */
+    .strip{
+      background:var(--n1);
+      padding:.6rem 0;overflow:hidden;
+      border-top:1px solid var(--n1);border-bottom:1px solid var(--n1);
+      position:relative;
+    }
+    .strip-inner{
+      display:flex;gap:3rem;white-space:nowrap;
+      animation:marquee 18s linear infinite;
+    }
+    @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    .strip-item{font-family:var(--fd);font-size:.9rem;letter-spacing:.15em;color:#000;font-weight:400}
+
+    /* GRID */
+    .grid-section{padding:3rem 2.5rem;max-width:1100px;margin:0 auto}
+    .grid-head{
+      display:flex;align-items:center;gap:1rem;margin-bottom:2rem;
+    }
+    .grid-label{font-family:var(--fd);font-size:.85rem;letter-spacing:.2em;color:var(--muted)}
+    .grid-line{flex:1;height:1px;background:var(--border)}
+
+    .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+
+    .vcard{
+      background:var(--card);border:1px solid var(--border);border-radius:16px;
+      padding:1.6rem;cursor:pointer;
+      transition:transform .15s,border-color .15s,box-shadow .15s;
+      position:relative;overflow:hidden;
+      text-align:left;width:100%;font-family:var(--fb);color:var(--white);
+    }
+    .vcard::before{
+      content:'';position:absolute;inset:0;border-radius:16px;opacity:0;
+      transition:opacity .2s;
+    }
+    .vcard:hover{transform:translateY(-4px)}
+    .vcard:hover::before{opacity:1}
+
+    /* neon border per card */
+    .vc1{--nc:var(--n1)}.vc2{--nc:var(--n2)}.vc3{--nc:var(--n3)}
+    .vc4{--nc:var(--n4)}.vc5{--nc:var(--n5)}.vc6{--nc:var(--n6)}
+    .vc1b{--nc:var(--n2)}.vc2b{--nc:var(--n3)}.vc3b{--nc:var(--n4)}
+    .vc4b{--nc:var(--n5)}.vc5b{--nc:var(--n6)}.vc6b{--nc:var(--n1)}
+    .vcard:hover{border-color:var(--nc);box-shadow:0 0 20px rgba(var(--nc-rgb,255,0,110),.25)}
+
+    .vc-num{font-size:.65rem;font-weight:700;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1rem}
+    .vc-emoji{font-size:2.2rem;margin-bottom:.8rem;display:block;line-height:1}
+    .vc-name{font-size:1rem;font-weight:700;color:var(--white);margin-bottom:.35rem;line-height:1.2}
+    .vc-desc{font-size:.8rem;color:var(--muted);line-height:1.5}
+    .vc-tag{
+      display:inline-block;margin-top:1rem;
+      font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+      padding:.2rem .6rem;border-radius:100px;
+      color:var(--nc);border:1px solid var(--nc);
+    }
+
+    /* PANEL */
+    .pw{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;opacity:0;transition:opacity .2s}
+    .pw.open{pointer-events:all;opacity:1}
+    .pbg{position:absolute;inset:0;background:rgba(0,0,0,.92);backdrop-filter:blur(10px)}
+    .panel{
+      position:relative;background:var(--card);
+      border:1px solid var(--border);border-bottom:none;
+      border-radius:20px 20px 0 0;
+      width:100%;max-width:620px;max-height:92vh;overflow-y:auto;
+      transform:translateY(60px);
+      transition:transform .3s cubic-bezier(.16,1,.3,1);
+    }
+    .pw.open .panel{transform:translateY(0)}
+    .panel-top-bar{height:3px;border-radius:20px 20px 0 0;background:linear-gradient(90deg,var(--n1),var(--n3),var(--n5),var(--n4))}
+    .phead{display:flex;justify-content:space-between;align-items:center;padding:1.3rem 1.8rem;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--card);z-index:2}
+    .ptitle{font-size:1rem;font-weight:700;letter-spacing:-.01em}
+    .px{width:32px;height:32px;border-radius:50%;background:var(--border);color:var(--white);border:none;cursor:pointer;font-size:.85rem;display:flex;align-items:center;justify-content:center;transition:background .12s;font-family:var(--fb)}
+    .px:hover{background:#333}
+    .pbody{padding:1.8rem}
+
+    /* FORM */
+    .field{margin-bottom:1rem}
+    label{display:block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.4rem}
+    input,select,textarea{
+      width:100%;background:var(--surface);border:1px solid var(--border);border-radius:10px;
+      color:var(--white);font-family:var(--fb);font-size:.95rem;
+      padding:.7rem 1rem;outline:none;transition:border-color .15s;
+      -webkit-appearance:none;
+    }
+    input:focus,select:focus,textarea:focus{border-color:var(--n4)}
+    option{background:var(--card)}
+    .btn{
+      width:100%;padding:.9rem;margin-top:.5rem;
+      background:linear-gradient(135deg,var(--n1),var(--n4));
+      color:#fff;border:none;border-radius:10px;
+      font-family:var(--fb);font-size:1rem;font-weight:700;
+      cursor:pointer;letter-spacing:-.01em;
+      transition:opacity .15s,transform .1s;
+    }
+    .btn:hover{opacity:.9;transform:scale(1.01)}
+    .btn:active{transform:scale(.98)}
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+
+    /* RESULT CARD */
+    .rcard{
+      margin-top:1.5rem;border-radius:14px;overflow:hidden;
+      border:1px solid var(--border);
+    }
+    .rcard-top{padding:1.5rem;background:linear-gradient(135deg,#1a0a1a,#0a0a1f)}
+    .r-emoji{font-size:3rem;margin-bottom:.5rem;display:block;line-height:1;animation:bounce .6s ease}
+    @keyframes bounce{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+    .r-title{font-family:var(--fd);font-size:2rem;letter-spacing:.05em;margin-bottom:.3rem}
+    .r-sub{font-size:.85rem;color:var(--muted);line-height:1.5}
+    .rcard-bottom{padding:1rem 1.5rem;background:var(--surface);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+    .share-btn{
+      font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+      padding:.4rem 1rem;border-radius:100px;border:none;cursor:pointer;
+      background:var(--n4);color:#fff;transition:opacity .15s;
+      font-family:var(--fb);
+    }
+    .share-btn:hover{opacity:.8}
+    .r-score{font-family:var(--fd);font-size:1.8rem;letter-spacing:.05em}
+
+    /* Quiz options */
+    .options{display:grid;gap:.6rem;margin-top:.3rem}
+    .opt{
+      background:var(--surface);border:1px solid var(--border);border-radius:10px;
+      padding:.8rem 1rem;cursor:pointer;font-family:var(--fb);font-size:.9rem;
+      color:var(--white);text-align:left;transition:all .12s;width:100%;
+      display:flex;align-items:center;gap:.7rem;
+    }
+    .opt:hover{border-color:var(--n4);background:#1a1a2e}
+    .opt.selected{border-color:var(--n1);background:#2a0a1a;color:var(--n1)}
+    .opt-letter{font-weight:700;color:var(--muted);font-size:.8rem;min-width:20px}
+
+    /* Progress bar */
+    .quiz-progress{height:3px;background:var(--border);border-radius:2px;margin-bottom:1.5rem;overflow:hidden}
+    .quiz-progress-fill{height:100%;background:linear-gradient(90deg,var(--n1),var(--n4));transition:width .3s ease}
+
+    /* Generator output */
+    .gen-out{
+      margin-top:1rem;background:var(--surface);border:1px solid var(--border);
+      border-radius:12px;padding:1.3rem;text-align:center;
+      min-height:80px;display:flex;align-items:center;justify-content:center;
+    }
+    .gen-text{font-family:var(--fd);font-size:1.6rem;letter-spacing:.04em;line-height:1.2;color:var(--white)}
+    .gen-small{font-size:.85rem;color:var(--muted);margin-top:.4rem;font-family:var(--fb)}
+
+    /* Tier list */
+    .tier-row{display:flex;align-items:stretch;margin-bottom:4px;border-radius:8px;overflow:hidden;border:1px solid var(--border)}
+    .tier-label{width:50px;min-height:48px;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:1.4rem;font-weight:400;flex-shrink:0}
+    .tier-content{flex:1;padding:.4rem;background:var(--surface);display:flex;flex-wrap:wrap;gap:.3rem;min-height:48px}
+    .tier-item{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:.3rem .6rem;font-size:.78rem;cursor:pointer;transition:all .12s;white-space:nowrap}
+    .tier-item:hover{border-color:var(--n4)}
+
+    /* Wheel */
+    .wheel-wrap{text-align:center;margin:1rem 0}
+    canvas#wheel{border-radius:50%;border:3px solid var(--border);max-width:260px;cursor:pointer}
+    .wheel-result{font-family:var(--fd);font-size:2rem;letter-spacing:.05em;margin-top:1rem;min-height:2.5rem}
+
+    /* Footer */
+    footer{border-top:1px solid var(--border);padding:2rem 2.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+    .flogo{font-family:var(--fd);font-size:1.3rem;letter-spacing:.1em;background:linear-gradient(90deg,var(--n1),var(--n3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .ftxt{font-size:.75rem;color:var(--muted)}
+
+    /* Anims */
+    @keyframes popIn{from{opacity:0;transform:scale(.88) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
+    .vcard{animation:popIn .4s ease both}
+    .vcard:nth-child(1){animation-delay:.03s}.vcard:nth-child(2){animation-delay:.06s}.vcard:nth-child(3){animation-delay:.09s}
+    .vcard:nth-child(4){animation-delay:.12s}.vcard:nth-child(5){animation-delay:.15s}.vcard:nth-child(6){animation-delay:.18s}
+    .vcard:nth-child(7){animation-delay:.21s}.vcard:nth-child(8){animation-delay:.24s}.vcard:nth-child(9){animation-delay:.27s}
+    .vcard:nth-child(10){animation-delay:.30s}.vcard:nth-child(11){animation-delay:.33s}.vcard:nth-child(12){animation-delay:.36s}
+
+    @media(max-width:640px){
+      body{cursor:auto}.cursor,.cursor-ring{display:none}
+      nav,footer{padding:1rem 1.2rem}.hero{padding:3rem 1.2rem 2rem}
+      .grid-section{padding:2rem 1.2rem}.row2{grid-template-columns:1fr}
+      h1{font-size:clamp(3.5rem,14vw,6rem)}
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="CUR"></div>
+<div class="cursor-ring" id="RING"></div>
+
+<nav>
+  <div class="logo">VibeCheck</div>
+  <div class="nav-live"><div class="live-dot"></div>Live & Free</div>
+</nav>
+
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-eyebrow"><span>✦ No login needed</span></div>
+  <h1>
+    <span class="h1-line1">CHECK YOUR</span>
+    <span class="h1-line2">VIBE.</span>
+  </h1>
+  <p class="hero-sub">Quizzes, generators and tools that are actually fun. Screenshot your results. Send to your friends. Repeat.</p>
+  <div class="hero-pills">
+    <span class="pill pill-1">Personality Quizzes</span>
+    <span class="pill pill-2">Fun Generators</span>
+    <span class="pill pill-3">Tier Lists</span>
+    <span class="pill pill-4">Vibe Checks</span>
+    <span class="pill pill-5">Spin the Wheel</span>
+    <span class="pill pill-6">Rate Yourself</span>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="strip-inner">
+    <span class="strip-item">✦ MAIN CHARACTER ENERGY</span><span class="strip-item">✦ RED FLAG DETECTOR</span>
+    <span class="strip-item">✦ RIZZ CALCULATOR</span><span class="strip-item">✦ VILLAIN ARC NAME</span>
+    <span class="strip-item">✦ EXCUSE GENERATOR</span><span class="strip-item">✦ VIBE CHECK QUIZ</span>
+    <span class="strip-item">✦ MAIN CHARACTER ENERGY</span><span class="strip-item">✦ RED FLAG DETECTOR</span>
+    <span class="strip-item">✦ RIZZ CALCULATOR</span><span class="strip-item">✦ VILLAIN ARC NAME</span>
+    <span class="strip-item">✦ EXCUSE GENERATOR</span><span class="strip-item">✦ VIBE CHECK QUIZ</span>
+  </div>
+</div>
+
+<section class="grid-section">
+  <div class="grid-head"><div class="grid-label">12 Tools — All Free</div><div class="grid-line"></div></div>
+  <div class="cards">
+
+    <button class="vcard vc1" onclick="O('vibe')">
+      <div class="vc-num">01</div><span class="vc-emoji">✨</span>
+      <div class="vc-name">Vibe Check Quiz</div>
+      <div class="vc-desc">5 questions. Find out exactly what vibe you're giving off right now.</div>
+      <span class="vc-tag">Quiz</span>
+    </button>
+
+    <button class="vcard vc2" onclick="O('rizz')">
+      <div class="vc-num">02</div><span class="vc-emoji">😏</span>
+      <div class="vc-name">Rizz Calculator</div>
+      <div class="vc-desc">Rate your rizz level based on your personality. Results are brutally honest.</div>
+      <span class="vc-tag">Rate Yourself</span>
+    </button>
+
+    <button class="vcard vc3" onclick="O('redflag')">
+      <div class="vc-num">03</div><span class="vc-emoji">🚩</span>
+      <div class="vc-name">Red Flag Detector</div>
+      <div class="vc-desc">How many red flags are you carrying? Get your red flag count and score.</div>
+      <span class="vc-tag">Self-roast</span>
+    </button>
+
+    <button class="vcard vc4" onclick="O('villain')">
+      <div class="vc-num">04</div><span class="vc-emoji">😈</span>
+      <div class="vc-name">Villain Arc Name</div>
+      <div class="vc-desc">Enter your name. Get your full villain arc name + your evil origin story.</div>
+      <span class="vc-tag">Generator</span>
+    </button>
+
+    <button class="vcard vc5" onclick="O('excuse')">
+      <div class="vc-num">05</div><span class="vc-emoji">🤥</span>
+      <div class="vc-name">Excuse Generator</div>
+      <div class="vc-desc">Need to cancel plans? Late for work? Generate the perfect excuse for any situation.</div>
+      <span class="vc-tag">Generator</span>
+    </button>
+
+    <button class="vcard vc6" onclick="O('era')">
+      <div class="vc-num">06</div><span class="vc-emoji">🌟</span>
+      <div class="vc-name">What Era Are You In?</div>
+      <div class="vc-desc">Answer 5 questions. Find out your current life era — glowup, healing, chaotic, boss, etc.</div>
+      <span class="vc-tag">Quiz</span>
+    </button>
+
+    <button class="vcard vc1b" onclick="O('main')">
+      <div class="vc-num">07</div><span class="vc-emoji">🎬</span>
+      <div class="vc-name">Main Character Energy</div>
+      <div class="vc-desc">Are you actually the main character? Or a side character? Take the quiz and find out.</div>
+      <span class="vc-tag">Quiz</span>
+    </button>
+
+    <button class="vcard vc2b" onclick="O('wheel')">
+      <div class="vc-num">08</div><span class="vc-emoji">🎡</span>
+      <div class="vc-name">Decision Wheel</div>
+      <div class="vc-desc">Can't decide? Add your options and spin. The wheel makes the choice for you.</div>
+      <span class="vc-tag">Interactive</span>
+    </button>
+
+    <button class="vcard vc3b" onclick="O('roast')">
+      <div class="vc-num">09</div><span class="vc-emoji">🔥</span>
+      <div class="vc-name">AI Roast Generator</div>
+      <div class="vc-desc">Enter your name and a few facts about yourself. Get a personalized roast. Don't be sensitive.</div>
+      <span class="vc-tag">Generator</span>
+    </button>
+
+    <button class="vcard vc4b" onclick="O('color')">
+      <div class="vc-num">10</div><span class="vc-emoji">🎨</span>
+      <div class="vc-name">What Color Is Your Aura?</div>
+      <div class="vc-desc">7 questions. Discover your aura color and what it says about your personality.</div>
+      <span class="vc-tag">Quiz</span>
+    </button>
+
+    <button class="vcard vc5b" onclick="O('chaos')">
+      <div class="vc-num">11</div><span class="vc-emoji">🌀</span>
+      <div class="vc-name">Chaos Level Calculator</div>
+      <div class="vc-desc">How chaotic are you actually? Rate your decisions. Get your chaos percentage.</div>
+      <span class="vc-tag">Rate Yourself</span>
+    </button>
+
+    <button class="vcard vc6b" onclick="O('future')">
+      <div class="vc-num">12</div><span class="vc-emoji">🔮</span>
+      <div class="vc-name">Your Future Self</div>
+      <div class="vc-desc">Answer 6 questions about your current vibe. Get a detailed prediction of your future self.</div>
+      <span class="vc-tag">Prediction</span>
+    </button>
+
+  </div>
+</section>
+
+<footer>
+  <div class="flogo">VibeCheck.lol</div>
+  <div class="ftxt">Free forever · No data collected · Just vibes</div>
+</footer>
+
+<!-- PANEL -->
+<div class="pw" id="PW">
+  <div class="pbg" onclick="C()"></div>
+  <div class="panel">
+    <div class="panel-top-bar"></div>
+    <div class="phead"><div class="ptitle" id="PT"></div><button class="px" onclick="C()">✕</button></div>
+    <div class="pbody" id="PB"></div>
+  </div>
+</div>
+
+<script>
+// ── Cursor ──
+const cur=$i('CUR'),ring=$i('RING');
+document.addEventListener('mousemove',e=>{if(cur){cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';}if(ring){ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';}});
+function $i(id){return document.getElementById(id)}
+
+// ── Helpers ──
+const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+
+function O(k){$i('PT').textContent=TOOLS[k].title;$i('PB').innerHTML=TOOLS[k].html();$i('PW').classList.add('open');if(TOOLS[k].init)TOOLS[k].init();}
+function C(){$i('PW').classList.remove('open');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')C();});
+
+function shareResult(text){
+  if(navigator.share){navigator.share({title:'VibeCheck',text,url:'https://vibecheck.lol'});}
+  else{navigator.clipboard.writeText(text+' vibecheck.lol').then(()=>alert('Copied! Paste it anywhere 📋'));}
+}
+
+function resultCard(emoji,title,sub,score,color){
+  color=color||'var(--n1)';
+  return`<div class="rcard">
+    <div class="rcard-top">
+      <span class="r-emoji">${emoji}</span>
+      <div class="r-title" style="color:${color}">${title}</div>
+      <div class="r-sub">${sub}</div>
+    </div>
+    <div class="rcard-bottom">
+      <div class="r-score" style="color:${color}">${score}</div>
+      <button class="share-btn" onclick="shareResult('My result: ${title} — ${score}')">Share Result 🔗</button>
+    </div>
+  </div>`;
+}
+
+// ─────────────────── TOOLS ───────────────────
+
+const TOOLS = {
+
+  // 1. VIBE CHECK QUIZ
+  vibe:{
+    title:'✨ Vibe Check Quiz',
+    _q:[
+      {q:"It's Friday night. What are you doing?",a:["Going out, obviously","Home, cozy, unbothered","Both — went out but left early","Crying in the shower lol"]},
+      {q:"Your texts be like...",a:["Read. Will reply later. Maybe.","Double-texting, no shame","Seen but panicking","Left on read (by you)"]},
+      {q:"Pick your energy right now:",a:["Chaotic gremlin","Soft and healing","Mysterious and unavailable","That girl/that guy era"]},
+      {q:"Your walk-in song would be:",a:["Aggressive rap","Sad indie pop","Villain movie OST","Pop-girl anthem"]},
+      {q:"Someone wrongs you. You:",a:["Say nothing. Plot silently.","Cry, forgive, forget","Confront immediately","Post a cryptic story"]}
+    ],
+    _scores:{},
+    _step:0,
+    html:()=>{TOOLS.vibe._step=0;TOOLS.vibe._scores={};return TOOLS.vibe._renderQ()},
+    _renderQ(){
+      const q=TOOLS.vibe._q[TOOLS.vibe._step],total=TOOLS.vibe._q.length,pct=Math.round(TOOLS.vibe._step/total*100);
+      return`<div class="quiz-progress"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+        <div style="font-size:.72rem;color:var(--muted);margin-bottom:1rem">Question ${TOOLS.vibe._step+1} of ${total}</div>
+        <div style="font-size:1.05rem;font-weight:700;margin-bottom:1.2rem;line-height:1.4">${q.q}</div>
+        <div class="options">${q.a.map((a,i)=>`<button class="opt" onclick="TOOLS.vibe._pick(${i})"><span class="opt-letter">${'ABCD'[i]}</span>${a}</button>`).join('')}</div>`;
+    },
+    _pick(i){
+      TOOLS.vibe._scores[i]=(TOOLS.vibe._scores[i]||0)+1;
+      TOOLS.vibe._step++;
+      if(TOOLS.vibe._step<TOOLS.vibe._q.length){$i('PB').innerHTML=TOOLS.vibe._renderQ();}
+      else TOOLS.vibe._result();
+    },
+    _result(){
+      const totals=[0,1,2,3].map(i=>TOOLS.vibe._scores[i]||0);
+      const top=totals.indexOf(Math.max(...totals));
+      const results=[
+        {e:'🤫',t:'Mysterious & Calculated',s:"You're giving main character who doesn't explain themselves. People can't figure you out and that's exactly how you like it.",c:'var(--n4)'},
+        {e:'🌸',t:'Soft Life Energy',s:"Unbothered, healing, and genuinely at peace. You've set your boundaries and you're thriving. We respect it.",c:'var(--n1)'},
+        {e:'🌀',t:'Chaotic Neutral',s:"Unpredictable in the best way. You make decisions on vibes alone and somehow it always works out. Terrifying and iconic.",c:'var(--n2)'},
+        {e:'💅',t:'That Girl / That Guy Era',s:"Disciplined, glowing, and on your grind. Everyone wants to be you or be with you. You woke up and chose excellence.",c:'var(--n3)'},
+      ];
+      const r=results[top];
+      $i('PB').innerHTML=resultCard(r.e,r.t,r.s,'Vibe Unlocked ✓',r.c);
+    }
+  },
+
+  // 2. RIZZ CALCULATOR
+  rizz:{
+    title:'😏 Rizz Calculator',
+    html:()=>`
+      <div class="field"><label>How do you open a conversation?</label>
+        <select id="r1"><option value="3">Smooth one-liner, effortlessly</option><option value="2">Hey, what's up</option><option value="1">I panic and overthink it</option><option value="0">I don't. They approach me.</option></select></div>
+      <div class="field"><label>Your texting style</label>
+        <select id="r2"><option value="3">Witty, funny, keeps them hooked</option><option value="2">Normal, reliable</option><option value="1">Left on read energy (by them)</option><option value="0">One word answers only</option></select></div>
+      <div class="field"><label>Someone attractive walks in. You:</label>
+        <select id="r3"><option value="3">Make eye contact and smile. Confident.</option><option value="2">Look away immediately</option><option value="1">Stare then panic</option><option value="0">Don't notice, in my own world</option></select></div>
+      <div class="field"><label>Your fashion sense</label>
+        <select id="r4"><option value="3">People ask where I shop</option><option value="2">Decent, no complaints</option><option value="1">Comfort over everything</option><option value="0">What's fashion?</option></select></div>
+      <div class="field"><label>Compliments you receive</label>
+        <select id="r5"><option value="3">Multiple times a week</option><option value="2">Sometimes</option><option value="1">Rarely but it means a lot</option><option value="0">I give compliments, not receive</option></select></div>
+      <button class="btn" onclick="calcRizz()">Calculate My Rizz</button><div id="R"></div>`,
+  },
+
+  // 3. RED FLAG DETECTOR
+  redflag:{
+    title:'🚩 Red Flag Detector',
+    html:()=>`
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:1.2rem">Check all that apply (be honest 😭)</p>
+      <div id="RFL" style="display:grid;gap:.4rem">${[
+        "I've read their messages and not replied for hours... on purpose",
+        "I use 'I'm fine' when I'm absolutely not fine",
+        "I give the silent treatment instead of communicating",
+        "I compare new people to my ex",
+        "My attachment style is 'feral'",
+        "I've ghosted someone with no explanation",
+        "I say I don't care but I clearly do",
+        "I've cancelled plans last minute multiple times",
+        "I get jealous but won't admit it",
+        "My love language is passive aggression",
+        "I've trauma dumped on a first interaction",
+        "I follow my ex's new partner",
+        "I say 'do whatever you want' and mean the opposite",
+        "I check if someone's active on Instagram after they don't text back",
+        "I've told myself it's not that deep when it absolutely is"
+      ].map((f,i)=>`<label style="display:flex;align-items:flex-start;gap:.6rem;cursor:pointer;padding:.5rem .7rem;border:1px solid var(--border);border-radius:8px;font-size:.85rem;transition:border-color .12s" onmouseover="this.style.borderColor='var(--n1)'" onmouseout="this.style.borderColor='var(--border)'"><input type="checkbox" id="rf${i}" style="margin-top:.15rem;width:auto;border:none;padding:0;accent-color:var(--n1)"/>${f}</label>`).join('')}</div>
+      <button class="btn" style="margin-top:1rem" onclick="calcRedFlag()">Get My Red Flag Count</button><div id="R"></div>`,
+  },
+
+  // 4. VILLAIN ARC NAME
+  villain:{
+    title:'😈 Villain Arc Name Generator',
+    html:()=>`
+      <div class="field"><label>Your first name</label><input type="text" id="fname" placeholder="Enter your name..."/></div>
+      <div class="field"><label>Your biggest personality trait</label>
+        <select id="vtrait">
+          <option>Overthinking everything</option><option>Unbothered to a fault</option>
+          <option>Secretly petty</option><option>Too smart for their own good</option>
+          <option>Emotionally unavailable</option><option>Chaotically kind</option>
+        </select>
+      </div>
+      <div class="field"><label>Your villain origin event</label>
+        <select id="vorigin">
+          <option>Got their coffee order wrong one too many times</option>
+          <option>Was talked over in a meeting</option><option>Watched someone eat their lunch from the fridge</option>
+          <option>Got left on read for 72 hours</option><option>Was put on hold for 45 minutes</option>
+          <option>Their WiFi cut out mid-episode finale</option>
+        </select>
+      </div>
+      <button class="btn" onclick="genVillain()">Generate My Villain Arc</button><div id="R"></div>`,
+  },
+
+  // 5. EXCUSE GENERATOR
+  excuse:{
+    title:'🤥 Excuse Generator',
+    html:()=>`
+      <div class="field"><label>I need an excuse for...</label>
+        <select id="etype">
+          <option>Being late to work</option><option>Cancelling plans last minute</option>
+          <option>Not texting back for 3 days</option><option>Missing a deadline</option>
+          <option>Not going to the gym</option><option>Forgetting someone's birthday</option>
+          <option>Being on my phone during dinner</option><option>Not doing homework</option>
+        </select>
+      </div>
+      <div class="field"><label>Excuse vibe</label>
+        <select id="evibe">
+          <option>Believable and sympathetic</option><option>Dramatic and over the top</option>
+          <option>Vague and mysterious</option><option>Technically true but misleading</option>
+        </select>
+      </div>
+      <button class="btn" onclick="genExcuse()">Generate Excuse</button>
+      <button class="btn" style="background:var(--surface);border:1px solid var(--border);margin-top:.5rem;color:var(--muted)" onclick="genExcuse()">🔄 Generate Another</button>
+      <div id="R"></div>`,
+  },
+
+  // 6. WHAT ERA
+  era:{
+    title:'🌟 What Era Are You In?',
+    _step:0,_answers:[],
+    html:()=>{TOOLS.era._step=0;TOOLS.era._answers=[];return TOOLS.era._render()},
+    _q:[
+      {q:"Your sleep schedule right now is...",a:["Destroyed but productive","Healing and consistent","Chaotic, no pattern","Perfect actually"]},
+      {q:"Your current relationship with social media:",a:["Posting a lot, living out loud","Ghost mode, lurking only","Posting for fun, no pressure","Deleted most apps"]},
+      {q:"Your main goal this month:",a:["Make money, build stuff","Heal and figure myself out","No goals. Just vibing.","Dominate everything"]},
+      {q:"How are you spending your weekends?",a:["Working on my thing","Self-care rituals","Whatever feels right","Networking and moving"]},
+      {q:"Energy check — you're feeling:",a:["Driven and focused","Soft and reflective","Scattered but happy","Unstoppable"]}
+    ],
+    _render(){
+      if(TOOLS.era._step>=TOOLS.era._q.length)return TOOLS.era._result();
+      const q=TOOLS.era._q[TOOLS.era._step],pct=Math.round(TOOLS.era._step/TOOLS.era._q.length*100);
+      return`<div class="quiz-progress"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+        <div style="font-size:.72rem;color:var(--muted);margin-bottom:1rem">Question ${TOOLS.era._step+1} of ${TOOLS.era._q.length}</div>
+        <div style="font-size:1.05rem;font-weight:700;margin-bottom:1.2rem;line-height:1.4">${q.q}</div>
+        <div class="options">${q.a.map((a,i)=>`<button class="opt" onclick="TOOLS.era._pick(${i})"><span class="opt-letter">${'ABCD'[i]}</span>${a}</button>`).join('')}</div>`;
+    },
+    _pick(i){TOOLS.era._answers.push(i);TOOLS.era._step++;$i('PB').innerHTML=TOOLS.era._render();},
+    _result(){
+      const counts=[0,1,2,3].map(v=>TOOLS.era._answers.filter(a=>a===v).length);
+      const top=counts.indexOf(Math.max(...counts));
+      const eras=[
+        {e:'🏗️',t:'Grind Era',s:"You're building. Head down, volume up, excuses off. People won't understand until they see the results.",c:'var(--n2)'},
+        {e:'🌱',t:'Healing Era',s:"You're doing the inner work and it shows. Boundaries set, energy protected, growth incoming.",c:'var(--n6)'},
+        {e:'🌊',t:'Flow Era',s:"You're not forcing anything. You're trusting the process and going where life takes you. Chaotic but aligned.",c:'var(--n5)'},
+        {e:'👑',t:'Main Character Era',s:"You woke up and decided to be the protagonist. Everything is clicking. Don't stop now.",c:'var(--n3)'},
+      ];
+      const r=eras[top];
+      return resultCard(r.e,r.t,r.s,r.t,r.c);
+    }
+  },
+
+  // 7. MAIN CHARACTER
+  main:{
+    title:'🎬 Main Character Energy Quiz',
+    _step:0,_s:0,
+    html:()=>{TOOLS.main._step=0;TOOLS.main._s=0;return TOOLS.main._render()},
+    _q:[
+      {q:"Do you narrate your life in your head?",a:[["Yes, constantly, with background music",3],["Sometimes when something dramatic happens",2],["Rarely",1],["No that's weird",0]]},
+      {q:"Your walk-in to a room energy:",a:[["Everyone notices me",3],["I notice everyone",1],["I try to be invisible",0],["Depends on the day",2]]},
+      {q:"When things go wrong you think:",a:[["This is my origin story",3],["Why does this always happen to me",1],["Just a minor plot twist",2],["I caused this somehow",0]]},
+      {q:"Your fits:",a:[["Curated like a movie character",3],["Whatever's clean",0],["Aesthetic but effortless",2],["Specific vibe always",2]]},
+      {q:"Do strangers remember you?",a:[["I get told this all the time",3],["Occasionally",2],["Probably not",0],["I prefer it that way",1]]},
+    ],
+    _render(){
+      if(TOOLS.main._step>=TOOLS.main._q.length)return TOOLS.main._result();
+      const q=TOOLS.main._q[TOOLS.main._step],pct=Math.round(TOOLS.main._step/TOOLS.main._q.length*100);
+      return`<div class="quiz-progress"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+        <div style="font-size:.72rem;color:var(--muted);margin-bottom:1rem">Question ${TOOLS.main._step+1} of ${TOOLS.main._q.length}</div>
+        <div style="font-size:1.05rem;font-weight:700;margin-bottom:1.2rem;line-height:1.4">${q.q}</div>
+        <div class="options">${q.a.map((a,i)=>`<button class="opt" onclick="TOOLS.main._pick(${a[1]})"><span class="opt-letter">${'ABCD'[i]}</span>${a[0]}</button>`).join('')}</div>`;
+    },
+    _pick(s){TOOLS.main._s+=s;TOOLS.main._step++;$i('PB').innerHTML=TOOLS.main._render();},
+    _result(){
+      const s=TOOLS.main._s,max=15;
+      const pct=Math.round(s/max*100);
+      const r=pct>=80?{e:'🎬',t:'Full Main Character',d:"You ARE the protagonist. The world is your movie and everyone else is supporting cast. Unmistakable energy.",c:'var(--n3)'}:
+               pct>=55?{e:'🌟',t:'Emerging Main Character',d:"You've got the energy, you just need to own it harder. The glow up is in progress.",c:'var(--n2)'}:
+               pct>=30?{e:'🎭',t:'Complex Side Character',d:"You're not the main character but you're everyone's favorite character in the show. That's actually better.",c:'var(--n5)'}:
+               {e:'🕵️',t:'Secret Protagonist',d:"You're definitely the main character — you just don't know it yet. Classic underdog arc incoming.",c:'var(--n4)'};
+      return resultCard(r.e,r.t,r.d,`${pct}% Main Character`,r.c);
+    }
+  },
+
+  // 8. WHEEL
+  wheel:{
+    title:'🎡 Decision Wheel',
+    html:()=>`
+      <div class="field"><label>Add your options (one per line)</label>
+        <textarea id="wopts" style="min-height:100px;resize:vertical" placeholder="Pizza&#10;Sushi&#10;Tacos&#10;Whatever's cheap"></textarea>
+      </div>
+      <button class="btn" onclick="buildWheel()">Build My Wheel</button>
+      <div class="wheel-wrap"><canvas id="wheel" width="260" height="260" style="display:none"></canvas></div>
+      <div class="wheel-result" id="WR"></div>`,
+    init:()=>{}
+  },
+
+  // 9. ROAST GENERATOR
+  roast:{
+    title:'🔥 Roast Generator',
+    html:()=>`
+      <p style="font-size:.82rem;color:var(--muted);margin-bottom:1rem">⚠️ Don't be sensitive. This is all jokes.</p>
+      <div class="field"><label>Your name</label><input type="text" id="rname" placeholder="Your name"/></div>
+      <div class="field"><label>Your biggest personality flaw (be honest)</label>
+        <select id="rflaw">
+          <option>I'm chronically online</option><option>I overthink everything</option>
+          <option>I'm always late</option><option>I talk too much</option>
+          <option>I'm too sarcastic</option><option>I avoid my problems</option>
+          <option>I'm weirdly competitive</option><option>I give unsolicited advice</option>
+        </select>
+      </div>
+      <div class="field"><label>Your biggest hobby</label>
+        <select id="rhobby">
+          <option>Scrolling my phone</option><option>Going to the gym</option>
+          <option>Gaming</option><option>Watching Netflix</option>
+          <option>Posting on social media</option><option>Saying I'll start Monday</option>
+        </select>
+      </div>
+      <button class="btn" onclick="genRoast()">Roast Me 🔥</button><div id="R"></div>`,
+  },
+
+  // 10. AURA COLOR
+  color:{
+    title:'🎨 What Color Is Your Aura?',
+    _step:0,_votes:{},
+    html:()=>{TOOLS.color._step=0;TOOLS.color._votes={};return TOOLS.color._render()},
+    _q:[
+      {q:"What time do you feel most alive?",a:[["Late night, everything's quiet","indigo"],["Golden hour, warm light","yellow"],["Early morning, fresh start","green"],["Doesn't matter, I'm always on","red"]]},
+      {q:"Your emotional default is:",a:[["Deep and complex","blue"],["Warm and passionate","orange"],["Calm and grounded","green"],["Intense and magnetic","purple"]]},
+      {q:"Your friends would describe you as:",a:[["The mysterious one","indigo"],["The fun one","yellow"],["The reliable one","green"],["The intense one","red"]]},
+      {q:"Pick a place to be alone:",a:[["Deep forest at night","indigo"],["Rooftop at sunset","orange"],["Beach at sunrise","blue"],["Empty museum","purple"]]},
+      {q:"Your creative outlet is:",a:[["Writing / poetry","blue"],["Making / building things","orange"],["Music / sound","indigo"],["Movement / dancing","yellow"]]},
+      {q:"What drives you most?",a:[["Understanding everything deeply","indigo"],["Making people feel good","yellow"],["Achieving and winning","red"],["Growing and healing","green"]]},
+      {q:"Your vibe at a party:",a:[["One deep conversation in the corner","blue"],["Everywhere, talking to everyone","yellow"],["Hosting, making sure everyone's fine","green"],["Magnetic, people come to you","purple"]]},
+    ],
+    _render(){
+      if(TOOLS.color._step>=TOOLS.color._q.length)return TOOLS.color._result();
+      const q=TOOLS.color._q[TOOLS.color._step],pct=Math.round(TOOLS.color._step/TOOLS.color._q.length*100);
+      return`<div class="quiz-progress"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+        <div style="font-size:.72rem;color:var(--muted);margin-bottom:1rem">Question ${TOOLS.color._step+1} of ${TOOLS.color._q.length}</div>
+        <div style="font-size:1.05rem;font-weight:700;margin-bottom:1.2rem;line-height:1.4">${q.q}</div>
+        <div class="options">${q.a.map((a,i)=>`<button class="opt" onclick="TOOLS.color._pick('${a[1]}')"><span class="opt-letter">${'ABCD'[i]}</span>${a[0]}</button>`).join('')}</div>`;
+    },
+    _pick(c){TOOLS.color._votes[c]=(TOOLS.color._votes[c]||0)+1;TOOLS.color._step++;$i('PB').innerHTML=TOOLS.color._render();},
+    _result(){
+      const top=Object.entries(TOOLS.color._votes).sort((a,b)=>b[1]-a[1])[0][0];
+      const auras={
+        indigo:{e:'🔮',t:'Indigo Aura',d:"Deep, intuitive, and old soul energy. You see patterns others miss and feel everything intensely. Rare frequency.",c:'#8338ec'},
+        yellow:{e:'☀️',t:'Yellow Aura',d:"Pure sunshine energy. You light up rooms without trying. People feel good around you. Radiate more.",c:'#ffbe0b'},
+        green:{e:'🌿',t:'Green Aura',d:"Grounded, healing, and genuinely good. You grow everything you touch — people, plants, projects. Nurturer energy.",c:'#06d6a0'},
+        red:{e:'🔴',t:'Red Aura',d:"Powerful, magnetic, and driven by passion. You feel things fully and act on instinct. Unstoppable force.",c:'#ff006e'},
+        blue:{e:'💙',t:'Blue Aura',d:"Deep waters. Calm surface, intense depths. You're wise beyond your years and people trust you with everything.",c:'#3a86ff'},
+        orange:{e:'🔶',t:'Orange Aura',d:"Creative fire. You build, make, and express with everything you've got. Your energy is contagious and rare.",c:'#fb5607'},
+        purple:{e:'💜',t:'Purple Aura',d:"Mystical and magnetic. You exist on a different frequency. People can't quite explain why they're drawn to you.",c:'#8338ec'},
+      };
+      const a=auras[top]||auras.purple;
+      return resultCard(a.e,a.t,a.d,`${a.t} Detected`,a.c);
+    }
+  },
+
+  // 11. CHAOS LEVEL
+  chaos:{
+    title:'🌀 Chaos Level Calculator',
+    html:()=>`
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:1.2rem">Check everything that's true right now 👇</p>
+      <div id="CHL" style="display:grid;gap:.4rem">${[
+        "My browser has 20+ tabs open right now",
+        "I have unread emails I'm aware of but ignoring",
+        "My bed is unmade as I do this",
+        "I've started a project I haven't finished this week",
+        "I have food in the fridge I keep meaning to cook",
+        "I've said 'I'll do it tomorrow' multiple times this week",
+        "My phone has notifications I haven't checked",
+        "I have things on my floor that aren't on the floor for a reason",
+        "I've rearranged my plans at least once this week",
+        "I'm doing this quiz instead of something I should be doing",
+        "I have a text I need to reply to right now",
+        "I've eaten something questionable this week and called it a meal"
+      ].map((c,i)=>`<label style="display:flex;align-items:flex-start;gap:.6rem;cursor:pointer;padding:.5rem .7rem;border:1px solid var(--border);border-radius:8px;font-size:.83rem;transition:border-color .12s" onmouseover="this.style.borderColor='var(--n2)'" onmouseout="this.style.borderColor='var(--border)'"><input type="checkbox" id="ch${i}" style="margin-top:.15rem;width:auto;border:none;padding:0;accent-color:var(--n2)"/>${c}</label>`).join('')}</div>
+      <button class="btn" style="margin-top:1rem;background:linear-gradient(135deg,var(--n2),var(--n3))" onclick="calcChaos()">Calculate My Chaos %</button><div id="R"></div>`,
+  },
+
+  // 12. FUTURE SELF
+  future:{
+    title:'🔮 Your Future Self',
+    _step:0,_ans:[],
+    html:()=>{TOOLS.future._step=0;TOOLS.future._ans=[];return TOOLS.future._render()},
+    _q:[
+      {q:"Your current biggest vibe is:",a:["Building something new","Healing and growing","Enjoying the chaos","Quiet and unbothered"]},
+      {q:"In 5 years you see yourself:",a:["Running your own thing","Traveling the world","Settled and cozy","Still figuring it out (honestly)"]},
+      {q:"Your relationship with money right now:",a:["Spending to invest","Saving aggressively","Chaotic but fine","What money lol"]},
+      {q:"The people around you right now are:",a:["Ambitious and pushing me","Supportive and chill","Mixed bag","I need new people tbh"]},
+      {q:"Your biggest flex is:",a:["My work ethic","My peace of mind","My sense of humor","My loyalty"]},
+      {q:"What are you most working on?",a:["My career / business","My mental health","My relationships","My physical health"]},
+    ],
+    _render(){
+      if(TOOLS.future._step>=TOOLS.future._q.length)return TOOLS.future._result();
+      const q=TOOLS.future._q[TOOLS.future._step],pct=Math.round(TOOLS.future._step/TOOLS.future._q.length*100);
+      return`<div class="quiz-progress"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+        <div style="font-size:.72rem;color:var(--muted);margin-bottom:1rem">Question ${TOOLS.future._step+1} of ${TOOLS.future._q.length}</div>
+        <div style="font-size:1.05rem;font-weight:700;margin-bottom:1.2rem;line-height:1.4">${q.q}</div>
+        <div class="options">${q.a.map((a,i)=>`<button class="opt" onclick="TOOLS.future._pick(${i})"><span class="opt-letter">${'ABCD'[i]}</span>${a}</button>`).join('')}</div>`;
+    },
+    _pick(i){TOOLS.future._ans.push(i);TOOLS.future._step++;$i('PB').innerHTML=TOOLS.future._render();},
+    _result(){
+      const counts=[0,1,2,3].map(v=>TOOLS.future._ans.filter(a=>a===v).length);
+      const top=counts.indexOf(Math.max(...counts));
+      const futures=[
+        {e:'🚀',t:'Future CEO / Builder',d:"You're on a trajectory that ends in something you built from scratch. In 5 years people will be asking how you did it. Keep the same energy.",c:'var(--n2)'},
+        {e:'🌍',t:'Future Free Spirit',d:"You're building a life designed entirely for you. No corporate ladder, just adventures, growth and experiences that actually mean something.",c:'var(--n6)'},
+        {e:'😂',t:'Future Icon',d:"You're going to be exactly who you are, just louder. The world is going to love you for being completely, unapologetically yourself.",c:'var(--n3)'},
+        {e:'🕊️',t:'Future Wise One',d:"You're going to be the person everyone comes to for advice. Grounded, calm, and genuinely at peace. That's rare and it's yours.",c:'var(--n5)'},
+      ];
+      const r=futures[top];
+      return resultCard(r.e,r.t,r.d,'Future Unlocked 🔮',r.c);
+    }
+  },
+};
+
+// ── Calculator functions ──
+
+function calcRizz(){
+  const s=[1,2,3,4,5].reduce((t,i)=>{const el=$i('r'+i);return t+(el?+el.value:0)},0);
+  const max=15,pct=Math.round(s/max*100);
+  const r=pct>=85?{e:'😎',t:'God-Tier Rizz',d:"You don't pursue. You attract. Scientifically dangerous.",c:'var(--n3)'}:
+           pct>=65?{e:'😏',t:'Solid Rizz',d:"Above average. You can hold your own in most situations. Respectable.",c:'var(--n2)'}:
+           pct>=40?{e:'😅',t:'Developing Rizz',d:"The rizz is there, it just needs to be unlocked. The potential is real.",c:'var(--n5)'}:
+           {e:'💀',t:'No Rizz Detected',d:"Sir/ma'am... we need to talk. The good news: rizz is learnable. Bad news: you have work to do.",c:'var(--n1)'};
+  $i('R').innerHTML=resultCard(r.e,r.t,r.d,`${pct}% Rizz`,r.c);
+}
+
+function calcRedFlag(){
+  const count=[...document.querySelectorAll('#RFL input:checked')].length;
+  const pct=Math.round(count/15*100);
+  const r=count<=2?{e:'🟢',t:'Basically a Green Flag',d:"We're shocked. Either you're genuinely well-adjusted or you weren't honest. Either way, respect.",c:'var(--n6)'}:
+           count<=6?{e:'🟡',t:'Yellow Flag Territory',d:"A few red flags but nothing unmanageable. You're aware of your patterns. That's already half the battle.",c:'var(--n3)'}:
+           count<=10?{e:'🚩',t:'Red Flag Collection',d:"You've got a full set. The good news: self-awareness is step one. The bad news: you have homework.",c:'var(--n2)'}:
+           {e:'🚩🚩🚩',t:'Walking Red Flag',d:"You are a warning label. An entire cautionary tale. And honestly? Iconic. Now go to therapy.",c:'var(--n1)'};
+  $i('R').innerHTML=resultCard(r.e,r.t,r.d,`${count} Red Flags 🚩`,r.c);
+}
+
+function genVillain(){
+  const name=($i('fname').value||'You').trim();
+  const trait=$i('vtrait').value,origin=$i('vorigin').value;
+  const prefixes=['Dark','Shadow','Void','Crimson','Silent','Phantom','Obsidian','Neon'];
+  const suffixes=['of the Forgotten','the Unbothered','the Inevitable','of No Return','Protocol','the Unhinged','v2.0','Rising'];
+  const villainName=`${pick(prefixes)} ${name} ${pick(suffixes)}`;
+  const stories=[
+    `Armed with ${trait} and a grudge from the day ${origin}, ${name} became the villain nobody saw coming — and nobody can stop.`,
+    `After ${origin}, something shifted. ${trait} became a weapon. The villain arc wasn't chosen. It chose ${name}.`,
+    `The world created this. ${origin}. That was the moment ${name} decided to stop playing nice. ${trait} is now a superpower.`,
+  ];
+  $i('R').innerHTML=resultCard('😈',villainName,pick(stories),'Villain Arc: Activated',`var(--n4)`);
+}
+
+function genExcuse(){
+  const type=$i('etype').value,vibe=$i('evibe').value;
+  const excuses={
+    'Being late to work':{
+      'Believable and sympathetic':["My alarm went off but I was already having a mental health morning and needed 15 extra minutes.","There was a car blocking my driveway and I had to wait for the owner — I tried calling but no answer.","My internet was down and I needed to reset the router before I could check in remotely, then I realized I had to come in."],
+      'Dramatic and over the top':["A bird flew into my car window while I was defrosting it and I had to make sure it was okay. It was fine. I was not.","I genuinely could not find one shoe. One. I searched for 25 minutes. It was in the freezer. I don't want to talk about it.","My neighbor's car alarm went off at 6am and I was so stressed I accidentally made two coffees and forgot to leave."],
+      'Vague and mysterious':["Something happened this morning that I'm still processing. I'll explain later.","It's a whole thing. I'm here now. Let's move forward.","Long story. I'm fine. Everything's fine."],
+      'Technically true but misleading':["I left on time but the route I normally take had unexpected circumstances.","My morning routine took longer than anticipated due to factors outside my control.","I was technically en route to the office before my usual arrival time."],
+    }
+  };
+  const category=excuses[type]||excuses['Being late to work'];
+  const vibeList=category[vibe]||category['Believable and sympathetic'];
+  const excuse=pick(vibeList)||pick(["I was dealing with a personal situation that required my immediate attention.","Things happened this morning. Unavoidable things.","I had a start-of-day situation that delayed my timeline significantly."]);
+  $i('R').innerHTML=`<div class="rcard"><div class="rcard-top"><span class="r-emoji">🤥</span><div class="r-title" style="color:var(--n2)">Your Excuse</div><div class="r-sub" style="font-size:1rem;color:var(--white);margin-top:.5rem;line-height:1.6">"${excuse}"</div></div><div class="rcard-bottom"><div style="font-size:.75rem;color:var(--muted)">Use responsibly 😇</div><button class="share-btn" onclick="shareResult('My excuse: ${excuse.replace(/'/g,'').slice(0,60)}...')">Copy Excuse 📋</button></div></div>`;
+}
+
+function genRoast(){
+  const name=($i('rname').value||'You').trim(),flaw=$i('rflaw').value,hobby=$i('rhobby').value;
+  const roasts=[
+    `${name}, the fact that your biggest hobby is ${hobby.toLowerCase()} and your biggest flaw is "${flaw.toLowerCase()}" explains literally everything. You're the human equivalent of a loading screen.`,
+    `${name}... ${flaw.toLowerCase()} AND ${hobby.toLowerCase()}? Two things that absolutely go together to create someone who texts back in 3 business days and has 47 unread emails. You're built different. Unfortunately.`,
+    `Okay ${name}, we've run the numbers. ${flaw.toLowerCase()}, ${hobby.toLowerCase()} — you're basically a main character with no plot. Iconic? Maybe. Functional? Jury's still out.`,
+    `${name} said "${flaw.toLowerCase()}" is their flaw and "${hobby.toLowerCase()}" is their hobby and I just want to say... it shows. With love. It absolutely shows.`,
+  ];
+  $i('R').innerHTML=resultCard('🔥','Your Roast',pick(roasts),'Roasted 🌡️','var(--n1)');
+}
+
+function calcChaos(){
+  const count=[...document.querySelectorAll('#CHL input:checked')].length;
+  const pct=Math.round(count/12*100);
+  const r=pct<=25?{e:'😇',t:'Organized Chaos',d:"You have your life together in a suspicious way. We respect it but also don't trust it.",c:'var(--n6)'}:
+           pct<=50?{e:'🌀',t:'Controlled Chaos',d:"You function. Barely. But you function. The tabs are open, the texts are pending, but you're okay.",c:'var(--n5)'}:
+           pct<=75?{e:'🌪️',t:'Chaotic Energy',d:"Your chaos has chaos. People describe you as 'a lot' but they say it with love. Mostly.",c:'var(--n2)'}:
+           {e:'💥',t:'Maximum Chaos',d:"You are a walking incident report. Chaotically, authentically, unforgettably yourself. Certified disaster. We love you.",c:'var(--n1)'};
+  $i('R').innerHTML=resultCard(r.e,r.t,r.d,`${pct}% Chaos Level`,r.c);
+}
+
+// ── Wheel ──
+let wheelItems=[],spinning=false,wheelAngle=0;
+function buildWheel(){
+  const raw=$i('wopts').value.trim();
+  if(!raw)return;
+  wheelItems=raw.split('\n').map(s=>s.trim()).filter(Boolean);
+  if(wheelItems.length<2){$i('WR').textContent='Add at least 2 options!';return;}
+  const canvas=$i('wheel');
+  canvas.style.display='block';
+  drawWheel(wheelAngle);
+  $i('WR').innerHTML=`<div style="font-size:.85rem;color:var(--muted);margin-top:.5rem">Click the wheel to spin! 🎯</div>`;
+  canvas.onclick=spinWheel;
+}
+function drawWheel(angle){
+  const canvas=$i('wheel');if(!canvas)return;
+  const ctx=canvas.getContext('2d'),n=wheelItems.length,r=canvas.width/2-4,cx=r+4,cy=r+4;
+  const colors=['#ff006e','#fb5607','#ffbe0b','#8338ec','#3a86ff','#06d6a0','#ff4d6d','#4cc9f0'];
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  for(let i=0;i<n;i++){
+    const start=angle+i*(2*Math.PI/n),end=start+2*Math.PI/n;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,start,end);ctx.closePath();
+    ctx.fillStyle=colors[i%colors.length];ctx.fill();
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(start+(end-start)/2);
+    ctx.fillStyle='#fff';ctx.font=`bold ${Math.min(14,200/n)}px Outfit,sans-serif`;
+    ctx.textAlign='right';ctx.fillText(wheelItems[i].slice(0,14),r-8,4);
+    ctx.restore();
+  }
+  // pointer
+  ctx.beginPath();ctx.moveTo(cx+r-4,cy-10);ctx.lineTo(cx+r+14,cy);ctx.lineTo(cx+r-4,cy+10);
+  ctx.fillStyle='#fff';ctx.fill();
+}
+function spinWheel(){
+  if(spinning||!wheelItems.length)return;
+  spinning=true;$i('WR').innerHTML='';
+  const spins=rnd(4,8)*2*Math.PI+Math.random()*2*Math.PI;
+  const dur=2500+Math.random()*1500,start=performance.now();
+  const init=wheelAngle;
+  function frame(now){
+    const t=Math.min((now-start)/dur,1),ease=1-Math.pow(1-t,4);
+    wheelAngle=init+spins*ease;
+    drawWheel(wheelAngle);
+    if(t<1){requestAnimationFrame(frame);}
+    else{
+      spinning=false;
+      const norm=((wheelAngle%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+      const slice=2*Math.PI/wheelItems.length;
+      const idx=wheelItems.length-1-Math.floor(norm/slice)%wheelItems.length;
+      const winner=wheelItems[(wheelItems.length-Math.floor(norm/slice)%wheelItems.length)%wheelItems.length];
+      $i('WR').innerHTML=`<div style="color:var(--n3);font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.08em">🎯 ${winner}!</div>`;
+    }
+  }
+  requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
